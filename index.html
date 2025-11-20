@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive 3D Solar System - Educational Platform</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="solar-loader">
+        <div class="sun-loader"></div>
+        <div class="planet-loader"></div>
+      </div>
+      <h2>Loading Solar System...</h2>
+      <div class="loading-bar">
+        <div class="loading-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Welcome Panel -->
+  <div id="intro-panel" class="overlay-panel">
+    <div class="welcome-card">
+      <div class="welcome-header">
+        <div class="icon-wrapper">
+          <i class="fas fa-rocket"></i>
+        </div>
+        <h1>Welcome to Interactive Solar System</h1>
+        <p class="subtitle">Explore the cosmos with interactive 3D planets</p>
+      </div>
+
+      <div class="welcome-content">
+        <div class="feature-grid">
+          <div class="feature-item">
+            <i class="fas fa-mouse"></i>
+            <h3>Mouse Control</h3>
+            <p>Drag to rotate the entire solar system</p>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-hand-pointer"></i>
+            <h3>Click Planets</h3>
+            <p>Interactive 3D planet models with details</p>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-sliders-h"></i>
+            <h3>Full Control</h3>
+            <p>Adjust speed, zoom, and viewing modes</p>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-book-open"></i>
+            <h3>Learn Science</h3>
+            <p>Detailed information about each planet</p>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <h3>What is the Solar System?</h3>
+          <p>The Solar System is a gravitationally bound system consisting of the Sun and all objects that orbit it,
+            including 8 planets, their moons, asteroids, comets, and other celestial bodies. Formed 4.6 billion years
+            ago from a giant molecular cloud.</p>
+        </div>
+
+        <div class="info-section">
+          <h3>Quick Instructions:</h3>
+          <ul class="instruction-list">
+            <li><i class="fas fa-check"></i> Drag anywhere to rotate the solar system</li>
+            <li><i class="fas fa-check"></i> Click any planet for detailed 3D view</li>
+            <li><i class="fas fa-check"></i> Use controls to adjust speed and zoom</li>
+            <li><i class="fas fa-check"></i> Press spacebar to pause/play</li>
+            <li><i class="fas fa-check"></i> Scroll to zoom in/out</li>
+          </ul>
+        </div>
+      </div>
+
+      <button id="start-exploring-btn" class="cta-button">
+        <span>Start Exploring</span>
+        <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Application -->
+  <div id="app-container">
+    <!-- Top Navigation -->
+    <nav id="main-nav">
+      <div class="nav-left">
+        <div class="logo">
+          <i class="fas fa-globe-americas"></i>
+          <span>Solar Explorer</span>
+        </div>
+      </div>
+      <div class="nav-center">
+        <div class="drag-hint">
+          <i class="fas fa-hand-rock"></i>
+          <span>Drag to rotate</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <button class="nav-icon-btn" id="help-btn" title="Help">
+          <i class="fas fa-question-circle"></i>
+        </button>
+        <button class="nav-icon-btn" id="reset-view-btn" title="Reset View">
+          <i class="fas fa-sync-alt"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Control Panel -->
+    <aside id="control-sidebar">
+      <div class="sidebar-header">
+        <h3><i class="fas fa-cogs"></i> Controls</h3>
+        <button id="toggle-sidebar" class="icon-button">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-content">
+        <!-- Animation Controls -->
+        <div class="control-group">
+          <h4>Animation</h4>
+          <div class="button-row">
+            <button id="play-pause-btn" class="control-button primary">
+              <i class="fas fa-pause"></i>
+              <span>Pause</span>
+            </button>
+            <button id="reset-animation-btn" class="control-button">
+              <i class="fas fa-redo"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- View Controls -->
+        <div class="control-group">
+          <h4>View Options</h4>
+          <div class="toggle-grid">
+            <button id="orbit-toggle" class="toggle-button active">
+              <i class="fas fa-circle-notch"></i>
+              <span>Orbits</span>
+            </button>
+            <button id="labels-toggle" class="toggle-button">
+              <i class="fas fa-tags"></i>
+              <span>Labels</span>
+            </button>
+            <button id="moons-toggle" class="toggle-button active">
+              <i class="fas fa-moon"></i>
+              <span>Moons</span>
+            </button>
+            <button id="stars-toggle" class="toggle-button active">
+              <i class="fas fa-star"></i>
+              <span>Stars</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Theme & Mode -->
+        <div class="control-group">
+          <h4>Display</h4>
+          <div class="button-row">
+            <button id="theme-toggle" class="control-button">
+              <i class="fas fa-sun"></i>
+              <span>Light</span>
+            </button>
+            <button id="fullscreen-toggle" class="control-button">
+              <i class="fas fa-expand"></i>
+              <span>Full</span>
+            </button>
+          </div>
+          <button id="scientific-toggle" class="control-button">
+            <i class="fas fa-flask"></i>
+            <span>Scientific Mode</span>
+          </button>
+        </div>
+
+        <!-- Speed Slider -->
+        <div class="control-group">
+          <h4>Animation Speed</h4>
+          <div class="slider-wrapper">
+            <div class="slider-info">
+              <span><i class="fas fa-tachometer-alt"></i> Speed</span>
+              <span class="value-display" id="speed-display">1.0x</span>
+            </div>
+            <input type="range" id="speed-slider" class="custom-slider" min="0.1" max="5" step="0.1" value="1">
+            <div class="slider-markers">
+              <span>0.1x</span>
+              <span>5x</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zoom Slider -->
+        <div class="control-group">
+          <h4>Zoom Level</h4>
+          <div class="slider-wrapper">
+            <div class="slider-info">
+              <span><i class="fas fa-search-plus"></i> Zoom</span>
+              <span class="value-display" id="zoom-display">100%</span>
+            </div>
+            <input type="range" id="zoom-slider" class="custom-slider" min="30" max="200" step="5" value="100">
+            <div class="slider-markers">
+              <span>30%</span>
+              <span>200%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mouse Sensitivity -->
+        <div class="control-group">
+          <h4>Mouse Sensitivity</h4>
+          <div class="slider-wrapper">
+            <div class="slider-info">
+              <span><i class="fas fa-mouse"></i> Sensitivity</span>
+              <span class="value-display" id="sensitivity-display">Medium</span>
+            </div>
+            <input type="range" id="sensitivity-slider" class="custom-slider" min="1" max="10" step="1" value="5">
+            <div class="slider-markers">
+              <span>Low</span>
+              <span>High</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Solar System Canvas -->
+    <div id="solar-system-canvas">
+      <div id="solar-system-wrapper">
+        <div id="solar-system">
+          <!-- Sun -->
+          <div class="celestial-object sun-object" data-name="sun">
+            <div class="sun">
+              <div class="sun-inner"></div>
+              <div class="sun-glow"></div>
+            </div>
+            <div class="object-label">Sun</div>
+          </div>
+
+          <!-- Mercury -->
+          <div class="orbit mercury-orbit">
+            <div class="orbit-path"></div>
+            <div class="planet-wrapper mercury-wrapper">
+              <div class="celestial-object planet-object" data-name="mercury">
+                <div class="planet mercury"></div>
+                <div class="object-label">Mercury</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Venus -->
+          <div class="orbit venus-orbit">
+            <div class="orbit-path"></div>
+            <div class="planet-wrapper venus-wrapper">
+              <div class="celestial-object planet-object" data-name="venus">
+                <div class="planet venus"></div>
+                <div class="object-label">Venus</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Earth -->
+          <div class="orbit earth-orbit">
+            <div class="orbit-path"></div>
+            <div class="planet-wrapper earth-wrapper">
+              <div class="celestial-object planet-object" data-name="earth">
+                <div class="planet earth">
+                  <div class="earth-clouds"></div>
+                </div>
+                <div class="moon-system">
+                  <div class="moon-orbit">
+                    <div class="moon"></div>
+                  </div>
+                </div>
+                <div class="object-label">Earth</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mars -->
+          <div class="orbit mars-orbit">
+            <div class="orbit-path"></div>
+            <div class="planet-wrapper mars-wrapper">
+              <div class="celestial-object planet-object" data-name="mars">
+                <div class="planet mars"></div>
+                <div class="moon-system">
+                  <div class="moon-orbit phobos-orbit">
+                    <div class="moon phobos"></div>
+                  </div>
+                  <div class="moon-orbit deimos-orbit">
+                    <div class="moon deimos"></div>
+                  </div>
+                </div>
+                <div class="object-label">Mars</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jupiter -->
+          <div class="orbit jupiter-orbit">
+            <div class="orbit-path"></div>
+            <div class="planet-wrapper jupiter-wrapper">
+              <div class="celestial-object planet-object" data-name="jupiter">
+                <div class="planet jupiter">
+                  <div class="great-red-spot"></div>
+                </div>
+                <div class="moon-system">
+                  <div class="moon-orbit io-orbit">
+                    <div class="moon io"></div>
+                  </div>
+                  <div class="moon-orbit europa-orbit">
+                    <div class="moon europa"></div>
+                  </div>
+                </div>
+                <div class="object-label">Jupiter</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Saturn -->
+          <div class="orbit saturn-orbit">
+            <div class="orbit-path"></div>
+            <div class="planet-wrapper saturn-wrapper">
+              <div class="celestial-object planet-object" data-name="saturn">
+                <div class="planet saturn">
+                  <div class="saturn-ring-system">
+                    <div class="saturn-ring ring-a"></div>
+                    <div class="saturn-ring ring-b"></div>
+                    <div class="saturn-ring ring-c"></div>
+                  </div>
+                </div>
+                <div class="moon-system">
+                  <div class="moon-orbit titan-orbit">
+                    <div class="moon titan"></div>
+                  </div>
+                </div>
+                <div class="object-label">Saturn</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Uranus -->
+          <div class="orbit uranus-orbit">
+            <div class="orbit-path"></div>
+            <div class="planet-wrapper uranus-wrapper">
+              <div class="celestial-object planet-object" data-name="uranus">
+                <div class="planet uranus">
+                  <div class="uranus-ring-system">
+                    <div class="uranus-ring"></div>
+                  </div>
+                </div>
+                <div class="object-label">Uranus</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Neptune -->
+          <div class="orbit neptune-orbit">
+            <div class="orbit-path"></div>
+            <div class="planet-wrapper neptune-wrapper">
+              <div class="celestial-object planet-object" data-name="neptune">
+                <div class="planet neptune"></div>
+                <div class="object-label">Neptune</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Star Field Background -->
+      <div id="star-field" class="star-field"></div>
+    </div>
+
+    <!-- Planet Detail Modal -->
+    <div id="planet-modal" class="modal-overlay">
+      <div class="modal-container">
+        <button class="modal-close-btn" id="close-modal-btn">
+          <i class="fas fa-times"></i>
+        </button>
+
+        <div class="modal-content-grid">
+          <!-- Left: 3D Planet Model -->
+          <div class="modal-planet-viewer">
+            <div class="planet-3d-container" id="planet-3d-container">
+              <div class="rotating-planet" id="rotating-planet">
+                <!-- Planet will be injected here -->
+              </div>
+              <div class="rotation-hint">
+                <i class="fas fa-mouse"></i>
+                <span>Drag to rotate</span>
+              </div>
+            </div>
+            <h2 id="modal-planet-name" class="planet-name-title"></h2>
+            <p id="modal-planet-type" class="planet-type-badge"></p>
+          </div>
+
+          <!-- Right: Planet Information -->
+          <div class="modal-planet-info">
+            <div class="info-tabs">
+              <button class="info-tab active" data-tab="overview">Overview</button>
+              <button class="info-tab" data-tab="facts">Facts</button>
+              <button class="info-tab" data-tab="data">Data</button>
+            </div>
+
+            <div class="tab-content-area">
+              <div class="tab-panel active" id="overview-panel">
+                <!-- Overview content -->
+              </div>
+              <div class="tab-panel" id="facts-panel">
+                <!-- Facts content -->
+              </div>
+              <div class="tab-panel" id="data-panel">
+                <!-- Data content -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Learning Panel -->
+    <div id="learning-panel" class="floating-panel">
+      <button id="learning-toggle-btn" class="panel-trigger-btn">
+        <i class="fas fa-graduation-cap"></i>
+        <span>Learn</span>
+      </button>
+      <div id="learning-panel-content" class="panel-content-box">
+        <div class="panel-content-header">
+          <h3><i class="fas fa-book"></i> Learning Center</h3>
+        </div>
+        <div class="learning-tabs">
+          <button class="learning-tab active" data-learning="html">HTML</button>
+          <button class="learning-tab" data-learning="css">CSS</button>
+          <button class="learning-tab" data-learning="js">JavaScript</button>
+          <button class="learning-tab" data-learning="space">Space</button>
+        </div>
+        <div class="learning-content-area">
+          <div class="learning-section active" id="html-learning">
+            <h4>HTML Structure</h4>
+            <p>HTML creates the foundation of our Solar System. Each element represents a celestial body with semantic
+              markup.</p>
+            <pre><code>&lt;div class="orbit"&gt;
+  &lt;div class="planet-wrapper"&gt;
+    &lt;div class="planet"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <ul>
+              <li>Nested structure for orbit hierarchy</li>
+              <li>Data attributes for planet information</li>
+              <li>Semantic class naming conventions</li>
+            </ul>
+          </div>
+          <div class="learning-section" id="css-learning">
+            <h4>CSS 3D Transforms</h4>
+            <p>CSS brings 3D depth using transform-style, perspective, and animations.</p>
+            <pre><code>.orbit {
+  transform-style: preserve-3d;
+  animation: orbit 20s linear infinite;
+}
+
+@keyframes orbit {
+  to { transform: rotateZ(360deg); }
+}</code></pre>
+            <ul>
+              <li>3D transforms for realistic depth</li>
+              <li>Keyframe animations for smooth motion</li>
+              <li>Gradient backgrounds for planet textures</li>
+            </ul>
+          </div>
+          <div class="learning-section" id="js-learning">
+            <h4>JavaScript Interactivity</h4>
+            <p>JavaScript handles mouse controls, planet interactions, and dynamic updates.</p>
+            <pre><code>// Mouse drag controls
+canvas.addEventListener('mousemove', (e) => {
+  if (isDragging) {
+    rotateCamera(e.movementX, e.movementY);
+  }
+});</code></pre>
+            <ul>
+              <li>Event listeners for user interaction</li>
+              <li>DOM manipulation for dynamic content</li>
+              <li>State management for controls</li>
+            </ul>
+          </div>
+          <div class="learning-section" id="space-learning">
+            <h4>Space Science</h4>
+            <ul>
+              <li><strong>Orbit:</strong> Path of a planet around the Sun</li>
+              <li><strong>AU:</strong> Astronomical Unit = Earth-Sun distance</li>
+              <li><strong>Terrestrial:</strong> Rocky planets (Mercury-Mars)</li>
+              <li><strong>Gas Giants:</strong> Jupiter and Saturn</li>
+              <li><strong>Ice Giants:</strong> Uranus and Neptune</li>
+              <li><strong>Kepler's Laws:</strong> Govern planetary motion</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Footer -->
+    <div id="stats-footer">
+      <div class="stat-box">
+        <i class="fas fa-clock"></i>
+        <span id="timer-display">00:00</span>
+      </div>
+      <div class="stat-box">
+        <i class="fas fa-hand-pointer"></i>
+        <span>Click planets to explore</span>
+      </div>
+      <div class="stat-box">
+        <i class="fas fa-mouse"></i>
+        <span id="mouse-status">Drag to rotate</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
